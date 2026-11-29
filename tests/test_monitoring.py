@@ -1,11 +1,13 @@
 """Monitoring calculations and split/promotion rules need no original CSVs."""
 
+import hashlib
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from src.fare_monitor.psi import calculate_psi
-from src.fare_monitor.run import should_promote, split_later_by_date
+from src.fare_monitor.run import _read_csv, should_promote, split_later_by_date
 
 
 def test_psi_is_zero_for_identical_populations_and_positive_for_shift():
@@ -40,3 +42,15 @@ def test_promotion_requires_full_eight_percent_improvement():
     assert not should_promote(0, 0)
     with pytest.raises(ValueError):
         should_promote(-1, 0)
+
+
+def test_csv_hash_accepts_windows_newlines_without_weakening_content_check(tmp_path):
+    source = b"first,second\n1,2\n"
+    expected_hash = hashlib.sha256(source).hexdigest()
+    path = tmp_path / "later.csv"
+    path.write_bytes(source.replace(b"\n", b"\r\n"))
+    assert _read_csv(tmp_path, "later.csv", expected_hash).to_dict("records") == [
+        {"first": 1, "second": 2}
+    ]
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        _read_csv(tmp_path, "later.csv", "0" * 64)

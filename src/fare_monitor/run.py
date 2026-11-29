@@ -55,8 +55,12 @@ def _sha256(path):
 
 def _read_csv(raw_dir, filename, expected_hash=None):
     path = raw_dir / filename
-    if expected_hash is not None and _sha256(path) != expected_hash:
-        raise ValueError(f"{filename} SHA-256 mismatch")
+    if expected_hash is not None:
+        contents = path.read_bytes()
+        actual_hash = hashlib.sha256(contents).hexdigest()
+        normalized_hash = hashlib.sha256(contents.replace(b"\r\n", b"\n")).hexdigest()
+        if expected_hash not in {actual_hash, normalized_hash}:
+            raise ValueError(f"{filename} SHA-256 mismatch")
     return pd.read_csv(path)
 
 
@@ -125,10 +129,18 @@ def run():
     v2_check_mae = float(mean_absolute_error(check[TARGET], v2_model.predict(check[FEATURES])))
     promote = should_promote(v1_check_mae, v2_check_mae)
 
-    experiment = client.get_experiment_by_name(training["experiment_name"])
-    if experiment is None:
-        raise RuntimeError(f"MLflow experiment not found: {training['experiment_name']}")
-    with mlflow.start_run(experiment_id=experiment.experiment_id, run_name="v2_later_retrain") as run_info:
+    v2_experiment_name = f"{training['experiment_name']}_v2"
+    v2_experiment = client.get_experiment_by_name(v2_experiment_name)
+    if v2_experiment is None:
+        v2_experiment_id = client.create_experiment(
+            v2_experiment_name,
+            artifact_location=(ROOT / "mlartifacts").as_uri(),
+        )
+    else:
+        v2_experiment_id = v2_experiment.experiment_id
+    with mlflow.start_run(
+        experiment_id=v2_experiment_id, run_name="v2_later_retrain"
+    ) as run_info:
         mlflow.log_params({
             **metadata["selected_setting"],
             "seed": training["seed"],
@@ -203,6 +215,7 @@ def run():
         model_summary = json.loads(summary_path.read_text())
         model_summary.update({
             "champion_version": champion_version,
+            "v2_experiment_name": v2_experiment_name,
             "v2_run_id": run_info.info.run_id,
             "v1_check_mae": v1_check_mae,
             "v2_check_mae": v2_check_mae,
@@ -219,6 +232,7 @@ def run():
         "v2_check_mae": v2_check_mae,
         "decision": decision,
         "champion_version": champion_version,
+        "v2_experiment_name": v2_experiment_name,
         "v2_run_id": run_info.info.run_id,
         "v2_fit_rows": len(v2_training),
         "later_fit_rows": len(later_fit),

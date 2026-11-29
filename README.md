@@ -108,6 +108,8 @@ v2, and promotes it only when check MAE improves by at least 8%. It updates
 `models/model.joblib`, and creates exactly 250 holdout predictions in
 `predictions/holdout_predictions.csv`. A v1 snapshot is retained at
 `models/model_v1.joblib` so the comparison remains reproducible after promotion.
+V2 runs are logged to a local-artifact `<experiment_name>_v2` experiment; both
+versions are registered under the same model name.
 
 ## Prediction service (completed)
 

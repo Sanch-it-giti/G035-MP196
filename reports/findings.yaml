@@ -33,21 +33,21 @@ tracking:
   experiment_name: G035_MP196_fare
   best_run_id: 7d8e1f09046940268b4bb957b233b5e5
   registered_model_name: G035_MP196_fare
-  champion_version: '1'
+  champion_version: '2'
 monitoring:
   psi:
-    distance_km: null
-    wait_min: null
-    passengers: null
-    hour: null
-    luggage_bags: null
-    fuel_price_rs: null
-  most_drifted_feature: null
+    distance_km: 9.760359263094609
+    wait_min: 0.0464423657708109
+    passengers: 0.002181599983577501
+    hour: 0.06374357294838906
+    luggage_bags: 0.9497505276254821
+    fuel_price_rs: 0.011322895121960242
+  most_drifted_feature: distance_km
   mae_by_group:
-    Station Area: null
-    Market: null
-    Outskirts: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Station Area: 20.73968855661679
+    Market: 105.71458984752745
+    Outskirts: 23.011592504145717
+  worst_served_group: Market
+  mae_v1_on_check: 55.130357522259274
+  mae_v2_on_check: 33.05559526687081
+  decision: promote
