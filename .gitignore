@@ -5,3 +5,5 @@ __pycache__/
 mlruns/
 mlartifacts/
 data/processed/
+mlflow.db-shm
+mlflow.db-wal

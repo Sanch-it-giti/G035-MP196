@@ -7,3 +7,14 @@ cleaning:
   unit_group: Station Area
   wait_divisor: 60
   luggage_sentinel: -1
+training:
+  experiment_name: G035_MP196_fare
+  registered_model_name: G035_MP196_fare
+  seed: 196
+  validation_date_fraction: 0.2
+  settings:
+    - {family: ridge, alpha: 0.1}
+    - {family: ridge, alpha: 1.0}
+    - {family: ridge, alpha: 10.0}
+    - {family: hist_gradient_boosting, max_iter: 250, learning_rate: 0.06, max_leaf_nodes: 15}
+    - {family: random_forest, n_estimators: 250, min_samples_leaf: 2}

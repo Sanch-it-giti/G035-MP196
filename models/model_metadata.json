@@ -1,0 +1,64 @@
+{
+  "experiment_name": "G035_MP196_fare",
+  "registered_model_name": "G035_MP196_fare",
+  "best_run_id": "7d8e1f09046940268b4bb957b233b5e5",
+  "champion_version": "1",
+  "data_sha256": "e0fba4e5351fdad0c1fdd87f89ca174c2d7e73e4032b07ce3b669b027ba9c03b",
+  "selection": [
+    {
+      "setting": {
+        "family": "ridge",
+        "alpha": 0.1
+      },
+      "validation_mae": 11.181095817589688,
+      "run_id": "605a1aae94e84e59aca5a346a2b0bec5"
+    },
+    {
+      "setting": {
+        "family": "ridge",
+        "alpha": 1.0
+      },
+      "validation_mae": 11.173022918148032,
+      "run_id": "0c6f00069420481abadf584b3f5825c0"
+    },
+    {
+      "setting": {
+        "family": "ridge",
+        "alpha": 10.0
+      },
+      "validation_mae": 11.153282614276268,
+      "run_id": "d6a75c75ab424461a823286ac067990a"
+    },
+    {
+      "setting": {
+        "family": "hist_gradient_boosting",
+        "max_iter": 250,
+        "learning_rate": 0.06,
+        "max_leaf_nodes": 15
+      },
+      "validation_mae": 12.791292337550003,
+      "run_id": "de1a346bf35b499391a4796d3c176084"
+    },
+    {
+      "setting": {
+        "family": "random_forest",
+        "n_estimators": 250,
+        "min_samples_leaf": 2
+      },
+      "validation_mae": 17.314750435163543,
+      "run_id": "37f5487f00994dce9e0d43d627ab61e3"
+    }
+  ],
+  "selected_setting": {
+    "family": "ridge",
+    "alpha": 10.0
+  },
+  "validation_mae": 11.153282614276268,
+  "fit_rows": 794,
+  "validation_rows": 206,
+  "refit_rows": 1000,
+  "last_fit_date": "2026-05-25",
+  "first_validation_date": "2026-05-26",
+  "metric_note": "Validation MAE belongs to selection model before refitting on all train rows.",
+  "python_artifact": "models/model.joblib"
+}

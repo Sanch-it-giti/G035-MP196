@@ -1,6 +1,5 @@
-group_id: "G035"
-problem_id: "MP196"
-
+group_id: G035
+problem_id: MP196
 data_issues:
   leaking_column:
     present: true
@@ -30,13 +29,11 @@ data_issues:
     present: true
     column: booking
     true_levels: 3
-
 tracking:
-  experiment_name: null
-  best_run_id: null
-  registered_model_name: null
-  champion_version: null
-
+  experiment_name: G035_MP196_fare
+  best_run_id: 7d8e1f09046940268b4bb957b233b5e5
+  registered_model_name: G035_MP196_fare
+  champion_version: '1'
 monitoring:
   psi:
     distance_km: null
@@ -47,9 +44,9 @@ monitoring:
     fuel_price_rs: null
   most_drifted_feature: null
   mae_by_group:
-    'Station Area': null
-    'Market': null
-    'Outskirts': null
+    Station Area: null
+    Market: null
+    Outskirts: null
   worst_served_group: null
   mae_v1_on_check: null
   mae_v2_on_check: null

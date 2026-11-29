@@ -112,3 +112,16 @@ to shared requirements.txt, params.yaml and reports/findings.yaml. Do not claim
 AI-generated work as unaided work; follow the handbook's AI-use rules and ask
 faculty if the level of assistance used needs clarification. Every member
 must understand the files for the viva and submit their own honest form.
+
+## Update: training and service implemented
+
+The earlier role descriptions above are the original handoff. Training and the
+service have now been implemented in this checkout with AI assistance under
+Sanchit's Git identity; they must not be represented as Saksham's or Amay's
+completed contributions. Review README's completed-training/service sections.
+The repo now includes the fitted v1 pipeline, MLflow database, API, schema,
+pytest/TestClient tests, Dockerfile and JSON prediction logging. Model/MLflow
+artifacts outside models/ are local; load models/model.joblib on fresh clones.
+Aniket's merged CI and Kubernetes files are also present.
+The remaining integration work is monitoring, retraining v2, promotion,
+holdout predictions and final verification/submission.

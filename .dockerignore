@@ -1,0 +1,14 @@
+.git
+.venv
+.dvc
+__pycache__
+.pytest_cache
+data
+mlflow.db*
+mlruns
+mlartifacts
+output
+tests
+reports
+*.zip
+.DS_Store
