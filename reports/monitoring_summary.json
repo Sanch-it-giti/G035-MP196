@@ -1,0 +1,28 @@
+{
+  "psi": {
+    "distance_km": 9.760359263094609,
+    "wait_min": 0.0464423657708109,
+    "passengers": 0.002181599983577501,
+    "hour": 0.06374357294838906,
+    "luggage_bags": 0.9497505276254821,
+    "fuel_price_rs": 0.011322895121960242
+  },
+  "most_drifted_feature": "distance_km",
+  "mae_by_group": {
+    "Station Area": 20.73968855661679,
+    "Market": 105.71458984752745,
+    "Outskirts": 23.011592504145717
+  },
+  "worst_served_group": "Market",
+  "v1_check_mae": 55.130357522259274,
+  "v2_check_mae": 33.05559526687081,
+  "decision": "promote",
+  "champion_version": "2",
+  "v2_experiment_name": "G035_MP196_fare_v2",
+  "v2_run_id": "ebfbc8df1b8f4f4bab412d054a4c81e4",
+  "v2_fit_rows": 1210,
+  "later_fit_rows": 210,
+  "check_rows": 90,
+  "holdout_prediction_rows": 250,
+  "holdout_predictions": "predictions/holdout_predictions.csv"
+}

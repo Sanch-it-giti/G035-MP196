@@ -2,7 +2,7 @@
   "experiment_name": "G035_MP196_fare",
   "registered_model_name": "G035_MP196_fare",
   "best_run_id": "7d8e1f09046940268b4bb957b233b5e5",
-  "champion_version": "1",
+  "champion_version": "2",
   "data_sha256": "e0fba4e5351fdad0c1fdd87f89ca174c2d7e73e4032b07ce3b669b027ba9c03b",
   "selection": [
     {
@@ -60,5 +60,10 @@
   "last_fit_date": "2026-05-25",
   "first_validation_date": "2026-05-26",
   "metric_note": "Validation MAE belongs to selection model before refitting on all train rows.",
-  "python_artifact": "models/model.joblib"
+  "python_artifact": "models/model.joblib",
+  "v2_experiment_name": "G035_MP196_fare_v2",
+  "v2_run_id": "ebfbc8df1b8f4f4bab412d054a4c81e4",
+  "v1_check_mae": 55.130357522259274,
+  "v2_check_mae": 33.05559526687081,
+  "promotion_decision": "promote"
 }

@@ -91,6 +91,26 @@ committed database preserves tracking/registry metadata; use the committed
 `models/model.joblib` to serve or evaluate v1 on another computer. Do not assume
 the database's local artifact paths are downloadable from a fresh clone.
 
+## Drift monitoring and v2 retraining
+
+Restore the original `train.csv` and `later.csv` into `data/raw/` (see
+[TEAM_HANDOFF.md](TEAM_HANDOFF.md)), then run:
+
+```bash
+python -m src.fare_monitor.run
+```
+
+The workflow compares cleaned numeric features with 10-bin PSI, measures v1
+MAE by zone and on the date-sorted later-data check split, trains and registers
+v2, and promotes it only when check MAE improves by at least 8%. It updates
+`reports/findings.yaml`, writes detailed metrics to
+`reports/monitoring_summary.json`, exports the final champion to
+`models/model.joblib`, and creates exactly 250 holdout predictions in
+`predictions/holdout_predictions.csv`. A v1 snapshot is retained at
+`models/model_v1.joblib` so the comparison remains reproducible after promotion.
+V2 runs are logged to a local-artifact `<experiment_name>_v2` experiment; both
+versions are registered under the same model name.
+
 ## Prediction service (completed)
 
 No original CSVs or MLflow server are needed to start the API:
@@ -133,10 +153,9 @@ The Dockerfile uses Python 3.12 slim and installs pinned dependencies before
 copying source. Docker was not available on the development machine, so a
 local image build/run has not been verified. CI checks Python 3.12 and 3.13.
 
-## Still required before submission
-
-Monitoring PSI and per-zone errors, v2 retraining/registration and promotion,
-final holdout predictions, and monitoring fields in findings remain unfinished.
-Every member must review the work, understand it for the viva and submit their
-own honest form. These technical changes were made with AI assistance; credit
-must reflect actual contributions rather than the earlier proposed allocation.
+The monitoring workflow needs the original `train.csv` and `later.csv` files;
+they are not stored in Git. Its data-dependent metrics and predictions must be
+generated after restoring those files. Every member must review the work,
+understand it for the viva and submit their own honest form. These technical
+changes were made with AI assistance; credit must reflect actual contributions
+rather than the earlier proposed allocation.

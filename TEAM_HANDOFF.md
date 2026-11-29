@@ -123,5 +123,9 @@ The repo now includes the fitted v1 pipeline, MLflow database, API, schema,
 pytest/TestClient tests, Dockerfile and JSON prediction logging. Model/MLflow
 artifacts outside models/ are local; load models/model.joblib on fresh clones.
 Aniket's merged CI and Kubernetes files are also present.
-The remaining integration work is monitoring, retraining v2, promotion,
-holdout predictions and final verification/submission.
+The monitoring, v2 retraining/promotion and holdout prediction workflow is
+implemented in `src/fare_monitor/run.py`; run it after restoring the original
+`train.csv` and `later.csv` into `data/raw/`. It fills
+`reports/findings.yaml`, writes the monitoring summary and holdout predictions,
+and updates the champion artifact. These data-dependent results still need to
+be generated and verified before final submission.
