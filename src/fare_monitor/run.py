@@ -144,6 +144,7 @@ def run():
         mlflow.log_params({
             **metadata["selected_setting"],
             "seed": training["seed"],
+            "data_sha256": _sha256(raw_dir / "train.csv"),
             "original_train_sha256": _sha256(raw_dir / "train.csv"),
             "later_sha256": _sha256(raw_dir / "later.csv"),
             "original_train_rows": len(train),
